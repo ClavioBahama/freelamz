@@ -236,6 +236,17 @@ Dois documentos novos, feitos de zero a partir do trabalho realizado nesta migra
 
 Ambos foram gerados em PDF com o mesmo motor de impressão usado nos documentos anteriores e estão também linkados no `README.md`.
 
+### 7.2 Material de defesa (gerado a 01/12/2026)
+
+Preparado especificamente para apresentação oral, a partir dos mesmos passos:
+
+- [Slides para apresentar — 8 passos, 15 slides](apresentacao-passos.pdf)  
+  Fonte editável: [apresentacao-passos.html](apresentacao-passos.html)
+- [Roteiro de defesa + 28 perguntas prováveis — A4, 15 páginas](roteiro-defesa.pdf)  
+  Fonte editável: [roteiro-defesa.html](roteiro-defesa.html)
+
+O roteiro contém fala sugerida para cada slide, transições, checklist do dia e respostas curtas para perguntas sobre custos, base de dados, segurança, APK, limites e rollback.
+
 ---
 
 ## 8. Segurança e rollout
