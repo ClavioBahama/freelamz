@@ -7,13 +7,8 @@ Marketplace de freelancers focado em Moçambique. Encontre talentos. Encontre op
 **Documentação:**
 - [Relatório completo do projeto](RELATORIO.md) — o que foi feito, passo a passo, problemas e soluções
 - [Relatório académico (PDF A4)](docs/FreelaMZ-Relatorio.pdf) — documento formal para entrega ao docente (fonte: [docs/relatorio-academico.html](docs/relatorio-academico.html))
-- [Apresentação em PDF](docs/FreelaMZ-Apresentacao.pdf) — 14 slides + roteiro de fala (fonte: [docs/apresentacao.html](docs/apresentacao.html))
-- **NOVO** [Apresentação do projeto completo (PDF, 15 slides)](docs/apresentacao-projeto-completo.pdf) — apresenta o FreelaMZ já pronto, sem narrativa de migração (fonte: [docs/apresentacao-projeto-completo.html](docs/apresentacao-projeto-completo.html))
 - [Migração Railway → Render + TiDB](docs/migracao-render-tidb.md) — guia operacional da hospedagem gratuita actual
-- [Apresentação da migração (PDF, 15 slides + roteiro)](docs/Apresentacao-Migracao.pdf) — fonte: [docs/apresentacao-migracao.html](docs/apresentacao-migracao.html)
 - [Relatório de migração (PDF A4, 16 páginas)](docs/Relatorio-Migracao.pdf) — fonte: [docs/relatorio-migracao.html](docs/relatorio-migracao.html)
-- **NOVO** [Slides para apresentar — 8 passos (PDF, 15 slides)](docs/apresentacao-passos.pdf) — fonte: [docs/apresentacao-passos.html](docs/apresentacao-passos.html)
-- **NOVO** [Roteiro de defesa + perguntas prováveis (PDF A4, 15 páginas)](docs/roteiro-defesa.pdf) — fonte: [docs/roteiro-defesa.html](docs/roteiro-defesa.html)
 
 ---
 

@@ -40,6 +40,14 @@ backend/uploads_private/**
 frontend/tests/screenshots/
 frontend/test-results/
 
+# Documentos de apresentação gerados localmente (não versionar)
+docs/apresentacao*.html
+docs/apresentacao*.pdf
+docs/Apresentacao*.pdf
+docs/FreelaMZ-Apresentacao.pdf
+docs/roteiro-defesa.html
+docs/roteiro-defesa.pdf
+
 # ============================================================
 # Android / Capacitor
 # ============================================================
