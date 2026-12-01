@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8" />
+<title>FreelaMZ — Apresentação do Projeto</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", "Segoe UI Variable", system-ui, -apple-system, sans-serif;
+    color: #0f172a;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 13.333in; height: 7.5in;
+    padding: 0.55in 0.7in;
+    page-break-after: always;
+    position: relative; overflow: hidden;
+    background: #f5f7fb;
+    display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; }
+  .blob { position: absolute; border-radius: 50%; pointer-events: none; }
+  .blob-a { width: 5.2in; height: 5.2in; right: -1.9in; top: -2.2in;
+    background: radial-gradient(circle, rgba(37,99,235,0.16), transparent 68%); }
+  .blob-b { width: 4in; height: 4in; left: -1.7in; bottom: -2in;
+    background: radial-gradient(circle, rgba(255,122,24,0.12), transparent 68%); }
+  .dark { background: #0b1b3f; color: #fff; }
+  .dark::before {
+    content: ""; position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 88% 12%, rgba(37,99,235,0.55), transparent 55%),
+      radial-gradient(circle at 10% 92%, rgba(255,122,24,0.30), transparent 55%);
+  }
+  .dark > * { position: relative; }
+  .kicker {
+    font-size: 13px; font-weight: 800; letter-spacing: 2.4px;
+    text-transform: uppercase; color: #2563eb; margin: 0 0 10px 0;
+  }
+  .dark .kicker { color: #93c5fd; }
+  h1 { font-size: 44px; line-height: 1.08; letter-spacing: -1.2px;
+    margin: 0 0 14px 0; color: #0b1b3f; font-weight: 900; }
+  .dark h1 { color: #fff; }
+  h2 { font-size: 24px; line-height: 1.2; margin: 0 0 10px 0; color: #0b1b3f; font-weight: 800; }
+  p { margin: 0; }
+  .lead { font-size: 19px; line-height: 1.55; color: #475569; }
+  .dark .lead { color: #cbd5e1; }
+  .footer {
+    position: absolute; left: 0.7in; right: 0.7in; bottom: 0.3in;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; color: #94a3b8; letter-spacing: 0.3px;
+  }
+  .dark .footer { color: rgba(255,255,255,0.55); }
+  .grid { display: grid; gap: 16px; }
+  .g2 { grid-template-columns: 1fr 1fr; }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  .card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 18px;
+    padding: 20px 20px 18px 20px;
+    box-shadow: 0 10px 26px rgba(15,23,42,0.05);
+  }
+  .card h3 { margin: 0 0 6px 0; font-size: 18px; font-weight: 800; color: #0b1b3f; }
+  .card p { font-size: 14.5px; line-height: 1.5; color: #64748b; }
+  .chip {
+    display: inline-flex; align-items: center;
+    background: #eef4ff; color: #1d4ed8; border-radius: 999px;
+    padding: 8px 14px; font-size: 14px; font-weight: 700;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .num {
+    width: 34px; height: 34px; border-radius: 11px;
+    background: linear-gradient(135deg, #2563eb, #12295e);
+    color: #fff; font-weight: 900; font-size: 16px;
+    display: flex; align-items: center; justify-content: center; margin-bottom: 10px;
+  }
+  .big-stat { font-size: 52px; font-weight: 900; color: #2563eb; line-height: 1; letter-spacing: -2px; }
+  .stat-label { font-size: 13.5px; color: #64748b; margin-top: 6px; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th { text-align: left; font-size: 11.5px; letter-spacing: 1.2px; text-transform: uppercase;
+    color: #94a3b8; padding: 0 12px 8px 12px; border-bottom: 1px solid #e2e8f0; }
+  td { padding: 10px 12px; border-bottom: 1px solid #eef2f7; color: #334155; vertical-align: top; }
+  td:first-child { font-weight: 700; color: #0b1b3f; }
+  tr:last-child td { border-bottom: none; }
+  .flow { display: flex; align-items: center; gap: 12px; }
+  .box {
+    flex: 1; background: #fff; border: 1px solid #e2e8f0;
+    border-radius: 16px; padding: 18px 16px; text-align: center;
+    box-shadow: 0 8px 20px rgba(15,23,42,0.05);
+  }
+  .box .ico { font-size: 28px; margin-bottom: 8px; }
+  .box b { display: block; font-size: 16px; color: #0b1b3f; margin-bottom: 4px; }
+  .box span { font-size: 13px; color: #64748b; line-height: 1.35; display: block; }
+  .arrow { font-size: 28px; color: #94a3b8; font-weight: 300; }
+  .steps { display: flex; gap: 12px; }
+  .step { flex: 1; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px 14px; }
+  .step .n { width: 30px; height: 30px; border-radius: 50%; background: #2563eb; color: #fff;
+    font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+  .step b { display: block; font-size: 15px; color: #0b1b3f; margin-bottom: 4px; }
+  .step span { font-size: 13px; color: #64748b; line-height: 1.4; display: block; }
+  .note {
+    background: #f1f5f9; border-left: 4px solid #2563eb; border-radius: 8px;
+    padding: 11px 13px; font-size: 13px; color: #475569; line-height: 1.5;
+  }
+  .check { font-size: 14.5px; line-height: 1.9; color: #334155; }
+  .check b { color: #047857; margin-right: 8px; }
+</style>
+</head>
+<body>
+
+<!-- 1 CAPA -->
+<section class="slide dark" style="justify-content:center;">
+  <div style="display:flex; align-items:center; gap:0.45in; margin-bottom:0.5in;">
+    <div style="width:0.92in;height:0.92in;border-radius:0.28in;background:linear-gradient(135deg,#2563eb,#12295e);display:flex;align-items:center;justify-content:center;font-size:0.46in;box-shadow:0 18px 40px rgba(37,99,235,0.35);">⚡</div>
+    <div>
+      <div style="font-size:13px; letter-spacing:3px; text-transform:uppercase; color:#93c5fd; font-weight:800;">Plataforma digital · Moçambique</div>
+      <div style="font-size:15px; color:#cbd5e1; margin-top:4px;">Marketplace de freelancers</div>
+    </div>
+  </div>
+  <h1 style="font-size:80px; letter-spacing:-3px; margin-bottom:12px;">FreelaMZ</h1>
+  <p class="lead" style="font-size:24px; max-width:9.5in;">Encontre talentos. Encontre oportunidades.<br />Do primeiro contacto ao pagamento, num só lugar.</p>
+  <div class="chips" style="margin-top:0.55in;">
+    <span class="chip" style="background:rgba(255,255,255,0.12);color:#fff;">Web</span>
+    <span class="chip" style="background:rgba(255,255,255,0.12);color:#fff;">Android</span>
+    <span class="chip" style="background:rgba(255,255,255,0.12);color:#fff;">API REST</span>
+    <span class="chip" style="background:rgba(255,255,255,0.12);color:#fff;">Pagamentos simulados</span>
+  </div>
+  <div style="margin-top:0.6in; font-size:15px; color:#e2e8f0;">
+    <b style="color:#fff;">Clávio Alfredo Chitsulete</b> · Maputo, Moçambique
+  </div>
+  <div class="footer"><span>FreelaMZ · Apresentação do Projeto</span><span>1 / 15</span></div>
+</section>
+
+<!-- 2 PROBLEMA -->
+<section class="slide">
+  <div class="blob blob-a"></div>
+  <p class="kicker">O problema</p>
+  <h1>Há talento.<br />Falta um lugar para o encontrar.</h1>
+  <p class="lead" style="max-width:10in; margin-bottom:0.3in;">Em Moçambique, contratar ou oferecer trabalho freelance ainda depende de contactos informais, sem histórico, garantia ou processo claro.</p>
+  <div class="grid g3">
+    <div class="card"><div class="num">1</div><h3>Visibilidade baixa</h3><p>Freelancers competentes têm dificuldade em mostrar o seu trabalho a novos clientes.</p></div>
+    <div class="card"><div class="num">2</div><h3>Confiança limitada</h3><p>O cliente não tem avaliações, portefólio nem registo do que foi combinado.</p></div>
+    <div class="card"><div class="num">3</div><h3>Processo disperso</h3><p>Negociação, entrega e pagamento acontecem em canais diferentes, sem controlo.</p></div>
+  </div>
+  <div class="footer"><span>FreelaMZ · O problema</span><span>2 / 15</span></div>
+</section>
+
+<!-- 3 SOLUÇÃO -->
+<section class="slide">
+  <div class="blob blob-b"></div>
+  <p class="kicker">A solução</p>
+  <h1>Um só lugar para contratar<br />e ser contratado.</h1>
+  <p class="lead" style="max-width:10in; margin-bottom:0.28in;">O FreelaMZ reúne descoberta, proposta, projecto, entrega, pagamento e avaliação numa plataforma pensada para o contexto moçambicano.</p>
+  <div class="grid g3">
+    <div class="card"><h3>🛠 Serviços</h3><p>O freelancer publica o que faz, com descrição, preço, prazo e categoria.</p></div>
+    <div class="card"><h3>📩 Propostas</h3><p>O cliente envia uma proposta, negoceia valor e prazo antes de avançar.</p></div>
+    <div class="card"><h3>📁 Projectos</h3><p>Cada trabalho aceite torna-se um projecto com estado e acompanhamento.</p></div>
+    <div class="card"><h3>💬 Mensagens</h3><p>A comunicação fica dentro da plataforma, ligada ao contexto do trabalho.</p></div>
+    <div class="card"><h3>💳 Carteira e escrow</h3><p>Pagamentos simulados (M-Pesa/e-Mola/cartão) com controlo de saldo.</p></div>
+    <div class="card"><h3>⭐ Avaliações</h3><p>Após a entrega, cliente e freelancer constroem reputação com avaliações.</p></div>
+  </div>
+  <div class="footer"><span>FreelaMZ · A solução</span><span>3 / 15</span></div>
+</section>
+
+<!-- 4 PÚBLICO -->
+<section class="slide">
+  <p class="kicker">Para quem</p>
+  <h1>Três perfis, um fluxo claro</h1>
+  <div class="grid g3" style="margin-top:0.25in;">
+    <div class="card" style="border-top:5px solid #2563eb;">
+      <h2 style="font-size:22px;">Cliente</h2>
+      <p style="color:#334155;">Procura serviços, compara perfis e avaliações, envia propostas, acompanha projectos e aprova entregas com segurança.</p>
+    </div>
+    <div class="card" style="border-top:5px solid #ff7a18;">
+      <h2 style="font-size:22px;">Freelancer</h2>
+      <p style="color:#334155;">Publica serviços, recebe propostas, gere entregas e recebe pagamentos, construindo reputação ao longo do tempo.</p>
+    </div>
+    <div class="card" style="border-top:5px solid #0b1b3f;">
+      <h2 style="font-size:22px;">Administrador</h2>
+      <p style="color:#334155;">Supervisiona utilizadores, serviços e operações, mantendo a plataforma organizada e fiável.</p>
+    </div>
+  </div>
+  <div class="note" style="margin-top:0.3in;">
+    A navegação e as permissões adaptam-se ao perfil autenticado: cada utilizador vê apenas as acções que lhe pertencem.
+  </div>
+  <div class="footer"><span>FreelaMZ · Público</span><span>4 / 15</span></div>
+</section>
+
+<!-- 5 FLUXO -->
+<section class="slide">
+  <p class="kicker">Como funciona</p>
+  <h1>O percurso real de um trabalho</h1>
+  <div class="steps" style="margin-top:0.22in;">
+    <div class="step"><div class="n">1</div><b>Publicar</b><span>O freelancer cria um serviço com preço, prazo e categoria.</span></div>
+    <div class="step"><div class="n">2</div><b>Propor</b><span>O cliente envia uma proposta com o valor e detalhes do trabalho.</span></div>
+    <div class="step"><div class="n">3</div><b>Combinar</b><span>O freelancer aceita e o projecto é criado.</span></div>
+    <div class="step"><div class="n">4</div><b>Entregar</b><span>O trabalho é entregue e o cliente revê o resultado.</span></div>
+    <div class="step"><div class="n">5</div><b>Avaliar</b><span>O pagamento é concluído e fica a avaliação de ambas as partes.</span></div>
+  </div>
+  <div class="note" style="margin-top:0.28in;">
+    <b>Regra central:</b> antes de aceitar uma proposta, o freelancer vê o valor líquido que irá receber; o cliente vê o total a pagar. O processo é transparente.
+  </div>
+  <div class="footer"><span>FreelaMZ · Fluxo</span><span>5 / 15</span></div>
+</section>
+
+<!-- 6 FUNCIONALIDADES -->
+<section class="slide">
+  <div class="blob blob-a"></div>
+  <p class="kicker">Funcionalidades</p>
+  <h1>O que o FreelaMZ já faz</h1>
+  <div class="grid g2" style="gap:14px;">
+    <div class="card"><h3>Autenticação e perfis</h3><p>Registo, login com JWT, perfis de cliente e freelancer, gestão de conta e sessão.</p></div>
+    <div class="card"><h3>Catálogo de serviços</h3><p>Publicação, pesquisa, categorias, detalhe do serviço e vitrine do freelancer.</p></div>
+    <div class="card"><h3>Propostas e projectos</h3><p>Envio, aceitação, recusa, criação de projecto e acompanhamento por estados.</p></div>
+    <div class="card"><h3>Mensagens</h3><p>Comunicação entre cliente e freelancer dentro da plataforma.</p></div>
+    <div class="card"><h3>Carteira e pagamentos</h3><p>Recarga simulada, escrow, confirmação de pagamento e registo de transacções.</p></div>
+    <div class="card"><h3>Avaliações e reputação</h3><p>Classificação após entrega, histórico e sinais de confiança para novos clientes.</p></div>
+  </div>
+  <div class="footer"><span>FreelaMZ · Funcionalidades</span><span>6 / 15</span></div>
+</section>
+
+<!-- 7 ARQUITETURA -->
+<section class="slide">
+  <p class="kicker">Arquitetura</p>
+  <h1>Uma API, várias interfaces</h1>
+  <div class="flow" style="margin-top:0.3in;">
+    <div class="box"><div class="ico">📱</div><b>App Android</b><span>Capacitor + Framework7</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><div class="ico">🌐</div><b>Web</b><span>Vite + Framework7</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><div class="ico">⚙️</div><b>API REST</b><span>Node.js + Express</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><div class="ico">🗄️</div><b>Base de dados</b><span>MySQL compatível · TiDB Cloud</span></div>
+  </div>
+  <div class="grid g3" style="margin-top:0.32in;">
+    <div class="card"><h3>Backend modular</h3><p>Rotas por domínio: auth, users, services, proposals, projects, messages, payments.</p></div>
+    <div class="card"><h3>Dados relacionais</h3><p>15 tabelas com chaves estrangeiras, integridade e suporte a transacções.</p></div>
+    <div class="card"><h3>Deploy contínuo</h3><p>GitHub como origem, Render para a API e GitHub Actions para o APK.</p></div>
+  </div>
+  <div class="footer"><span>FreelaMZ · Arquitetura</span><span>7 / 15</span></div>
+</section>
+
+<!-- 8 STACK -->
+<section class="slide">
+  <p class="kicker">Tecnologias</p>
+  <h1>Stack escolhida para entregar rápido e bem</h1>
+  <table style="margin-top:0.18in;">
+    <thead><tr><th>Camada</th><th>Tecnologia</th><th>Papel no projeto</th></tr></thead>
+    <tbody>
+      <tr><td>Frontend</td><td>Framework7 + Vite</td><td>Interface web/mobile com navegação fluida e componentes prontos.</td></tr>
+      <tr><td>Mobile</td><td>Capacitor</td><td>Empacota a aplicação web como app Android.</td></tr>
+      <tr><td>Backend</td><td>Node.js + Express</td><td>API REST, regras de negócio e autenticação.</td></tr>
+      <tr><td>Base de dados</td><td>MySQL / TiDB Cloud</td><td>Persistência relacional, transacções e integridade.</td></tr>
+      <tr><td>Autenticação</td><td>JWT + bcrypt</td><td>Sessões seguras e passwords com hash.</td></tr>
+      <tr><td>CI / Build</td><td>GitHub Actions</td><td>Compilação automática do APK de debug.</td></tr>
+    </tbody>
+  </table>
+  <div class="footer"><span>FreelaMZ · Stack</span><span>8 / 15</span></div>
+</section>
+
+<!-- 9 PAGAMENTOS -->
+<section class="slide">
+  <div class="blob blob-b"></div>
+  <p class="kicker">Pagamentos</p>
+  <h1>Carteira, escrow e modos de pagamento</h1>
+  <div class="grid g2" style="gap:14px; margin-top:0.15in;">
+    <div class="card">
+      <h3>Como funciona hoje</h3>
+      <p>O sistema suporta um fluxo de pagamento completo em modo de teste, com carteira interna, recarga simulada e registo de transacções.</p>
+      <p style="margin-top:10px;">Os métodos simulados incluem <b>M-Pesa</b>, <b>e-Mola</b> e cartão, permitindo demonstrar a experiência sem movimentar dinheiro real.</p>
+    </div>
+    <div class="card">
+      <h3>Porquê escrow</h3>
+      <p>O valor do projecto fica controlado durante a execução. O cliente tem confiança para contratar; o freelancer tem visibilidade do compromisso.</p>
+      <p style="margin-top:10px;">A arquitectura foi preparada para trocar o provedor simulado por integrações reais sem reescrever o fluxo de negócio.</p>
+    </div>
+  </div>
+  <div class="note" style="margin-top:0.22in;">
+    O banner de <b>modo de teste</b> deixa claro ao utilizador que a cobrança é simulada — transparência também faz parte do produto.
+  </div>
+  <div class="footer"><span>FreelaMZ · Pagamentos</span><span>9 / 15</span></div>
+</section>
+
+<!-- 10 SEGURANÇA -->
+<section class="slide">
+  <p class="kicker">Segurança</p>
+  <h1>Protecção de dados e acesso</h1>
+  <div class="grid g2" style="gap:14px; margin-top:0.12in;">
+    <div class="card">
+      <h3>Controlo de acesso</h3>
+      <p class="check"><b>✓</b> Passwords com hash bcrypt</p>
+      <p class="check"><b>✓</b> Autenticação por JWT</p>
+      <p class="check"><b>✓</b> Autorização por perfil e dono do recurso</p>
+      <p class="check"><b>✓</b> Rotas protegidas no backend</p>
+    </div>
+    <div class="card">
+      <h3>Boas práticas operacionais</h3>
+      <p class="check"><b>✓</b> Segredos em variáveis de ambiente</p>
+      <p class="check"><b>✓</b> CORS configurável por ambiente</p>
+      <p class="check"><b>✓</b> Ligação à base com TLS</p>
+      <p class="check"><b>✓</b> Healthchecks para diagnóstico rápido</p>
+    </div>
+  </div>
+  <div class="note" style="margin-top:0.22in;">
+    Senhas, tokens e strings de ligação não fazem parte do código nem do repositório — ficam apenas nos painéis e ficheiros locais ignorados pelo Git.
+  </div>
+  <div class="footer"><span>FreelaMZ · Segurança</span><span>10 / 15</span></div>
+</section>
+
+<!-- 11 DEMO -->
+<section class="slide">
+  <p class="kicker">Demonstração</p>
+  <h1>Pronto para testar</h1>
+  <div class="grid g4" style="margin-top:0.2in;">
+    <div class="card" style="text-align:center;"><div class="big-stat">12</div><div class="stat-label">categorias</div></div>
+    <div class="card" style="text-align:center;"><div class="big-stat">9</div><div class="stat-label">freelancers demo</div></div>
+    <div class="card" style="text-align:center;"><div class="big-stat">2</div><div class="stat-label">clientes demo</div></div>
+    <div class="card" style="text-align:center;"><div class="big-stat">12</div><div class="stat-label">serviços publicados</div></div>
+  </div>
+  <div class="card" style="margin-top:0.26in;">
+    <h3>Conta de demonstração</h3>
+    <p style="font-size:15px; color:#334155; margin-top:6px;">
+      <b>Freelancer:</b> isabel@demo.freelamz.mz &nbsp;·&nbsp; <b>Senha:</b> Demo1234<br />
+      <b>Clientes:</b> cliente@demo.freelamz.mz, empresa@demo.freelamz.mz
+    </p>
+  </div>
+  <div class="note" style="margin-top:0.18in;">
+    Os dados de demonstração permitem percorrer o fluxo completo: explorar serviços, entrar como cliente ou freelancer e testar propostas, projectos e pagamentos simulados.
+  </div>
+  <div class="footer"><span>FreelaMZ · Demonstração</span><span>11 / 15</span></div>
+</section>
+
+<!-- 12 DISPONIBILIDADE -->
+<section class="slide">
+  <p class="kicker">Disponibilidade</p>
+  <h1>Online, testável e instalável</h1>
+  <div class="grid g2" style="gap:14px; margin-top:0.14in;">
+    <div class="card">
+      <h3>API pública</h3>
+      <p style="font-family:Consolas,monospace;font-size:13px;color:#1d4ed8;word-break:break-all;margin-bottom:10px;">https://freelamz.onrender.com/api</p>
+      <p class="check"><b>✓</b> Healthcheck em <code>/api/health</code></p>
+      <p class="check"><b>✓</b> Base de dados conectada</p>
+      <p class="check"><b>✓</b> Endpoints de autenticação, serviços e catálogo</p>
+    </div>
+    <div class="card">
+      <h3>App Android</h3>
+      <p>APK de debug gerado automaticamente pelo GitHub Actions, apontando para a API pública.</p>
+      <p style="margin-top:10px;">O mesmo código base serve a experiência web e a aplicação móvel, reduzindo esforço de manutenção.</p>
+    </div>
+  </div>
+  <div class="note" style="margin-top:0.22in;">
+    O projecto está preparado para ser demonstrado em navegador ou em dispositivo Android, com o mesmo backend.
+  </div>
+  <div class="footer"><span>FreelaMZ · Disponibilidade</span><span>12 / 15</span></div>
+</section>
+
+<!-- 13 QUALIDADE -->
+<section class="slide">
+  <p class="kicker">Qualidade</p>
+  <h1>Verificado, não apenas “parece funcionar”</h1>
+  <div class="grid g3" style="margin-top:0.2in;">
+    <div class="card" style="text-align:center;">
+      <div class="big-stat" style="font-size:44px;">API</div>
+      <div class="stat-label">Healthcheck, login e rotas públicas validados</div>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div class="big-stat" style="font-size:44px;">Fluxo</div>
+      <div class="stat-label">Serviços, propostas, projectos e mensagens cobertos</div>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div class="big-stat" style="font-size:44px;">CI</div>
+      <div class="stat-label">APK compilado automaticamente no GitHub Actions</div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:0.26in;">
+    <h3>Evidências disponíveis</h3>
+    <p>Repositório GitHub, documentação técnica, relatório académico, apresentação em PDF e APK de debug para instalação.</p>
+  </div>
+  <div class="footer"><span>FreelaMZ · Qualidade</span><span>13 / 15</span></div>
+</section>
+
+<!-- 14 PRÓXIMOS PASSOS -->
+<section class="slide">
+  <p class="kicker">Evolução</p>
+  <h1>Próximos passos naturais</h1>
+  <div class="grid g2" style="gap:14px; margin-top:0.12in;">
+    <div class="card"><h3>Pagamentos reais</h3><p>Integrar M-Pesa e e-Mola em produção, mantendo a abstração de provedor já existente.</p></div>
+    <div class="card"><h3>Publicação na Play Store</h3><p>Assinar o APK, gerar AAB de lançamento e preparar a ficha da loja.</p></div>
+    <div class="card"><h3>Storage externo</h3><p>Mover uploads para armazenamento persistente compatível com S3.</p></div>
+    <div class="card"><h3>Monitorização</h3><p>Adicionar métricas, alertas e observabilidade para uso contínuo.</p></div>
+  </div>
+  <div class="note" style="margin-top:0.22in;">
+    A base actual já suporta o produto principal: os próximos passos são de escala, integração real e operação contínua.
+  </div>
+  <div class="footer"><span>FreelaMZ · Evolução</span><span>14 / 15</span></div>
+</section>
+
+<!-- 15 FECHO -->
+<section class="slide dark" style="justify-content:center;">
+  <p class="kicker">Conclusão</p>
+  <h1 style="font-size:56px; letter-spacing:-2px; max-width:10in;">O FreelaMZ transforma talento local em oportunidade real.</h1>
+  <p class="lead" style="max-width:9.2in; margin-top:10px;">
+    Uma plataforma completa para publicar serviços, contratar com confiança, acompanhar projectos e construir reputação — na web e no Android.
+  </p>
+  <div class="chips" style="margin-top:0.45in;">
+    <span class="chip" style="background:rgba(255,255,255,0.12);color:#fff;">API online</span>
+    <span class="chip" style="background:rgba(255,255,255,0.12);color:#fff;">Base de dados activa</span>
+    <span class="chip" style="background:rgba(255,255,255,0.12);color:#fff;">APK disponível</span>
+    <span class="chip" style="background:rgba(255,255,255,0.12);color:#fff;">Fluxo completo</span>
+  </div>
+  <div style="margin-top:0.55in; font-size:24px; color:#fff; font-weight:800;">Obrigado. Perguntas?</div>
+  <div class="footer"><span>FreelaMZ · Conclusão</span><span>15 / 15</span></div>
+</section>
+
+</body>
+</html>
