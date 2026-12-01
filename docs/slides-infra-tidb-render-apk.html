@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8" />
+<title>FreelaMZ — Hospedagem: TiDB Cloud + Render + APK</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", "Segoe UI Variable", system-ui, -apple-system, sans-serif;
+    color: #0f172a;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .slide {
+    width: 13.333in; height: 7.5in; padding: 0.52in 0.68in;
+    page-break-after: always; position: relative; overflow: hidden;
+    background: #f6f8fc; display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; }
+  .blob { position: absolute; border-radius: 50%; pointer-events: none; }
+  .blob-a { width: 5in; height: 5in; right: -1.8in; top: -2.1in; background: radial-gradient(circle, rgba(37,99,235,0.15), transparent 68%); }
+  .blob-b { width: 4in; height: 4in; left: -1.6in; bottom: -1.9in; background: radial-gradient(circle, rgba(249,115,22,0.13), transparent 68%); }
+  .dark { background: #0b1b3f; color: #fff; }
+  .dark::before { content:""; position:absolute; inset:0;
+    background: radial-gradient(circle at 86% 10%, rgba(37,99,235,0.55), transparent 55%),
+                radial-gradient(circle at 10% 92%, rgba(249,115,22,0.28), transparent 55%); }
+  .dark > * { position: relative; }
+  .kicker { font-size:12.5px; font-weight:800; letter-spacing:2.2px; text-transform:uppercase; color:#2563eb; margin:0 0 9px 0; }
+  .dark .kicker { color:#93c5fd; }
+  h1 { font-size:40px; line-height:1.1; letter-spacing:-1px; margin:0 0 12px 0; color:#0b1b3f; font-weight:900; }
+  .dark h1 { color:#fff; }
+  h2 { font-size:22px; margin:0 0 8px 0; color:#0b1b3f; font-weight:800; }
+  p { margin:0; }
+  .lead { font-size:17px; line-height:1.5; color:#475569; }
+  .dark .lead { color:#cbd5e1; }
+  .footer { position:absolute; left:0.68in; right:0.68in; bottom:0.28in; display:flex; justify-content:space-between; font-size:10.5px; color:#94a3b8; }
+  .dark .footer { color:rgba(255,255,255,0.55); }
+  .grid { display:grid; gap:14px; }
+  .g2 { grid-template-columns:1fr 1fr; }
+  .g3 { grid-template-columns:repeat(3,1fr); }
+  .g4 { grid-template-columns:repeat(4,1fr); }
+  .card { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:16px 17px; box-shadow:0 8px 22px rgba(15,23,42,0.045); }
+  .card h3 { margin:0 0 5px 0; font-size:16px; font-weight:800; color:#0b1b3f; }
+  .card p, .card li { font-size:13px; line-height:1.45; color:#64748b; }
+  .card ul { margin:6px 0 0 18px; padding:0; }
+  .chip { display:inline-flex; background:#eef4ff; color:#1d4ed8; border-radius:999px; padding:7px 13px; font-size:13px; font-weight:700; }
+  .chips { display:flex; flex-wrap:wrap; gap:9px; }
+  .flow { display:flex; align-items:center; gap:10px; margin-top:0.1in; }
+  .box { flex:1; background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:14px 12px; text-align:center; box-shadow:0 7px 18px rgba(15,23,42,0.045); }
+  .box b { display:block; font-size:14px; color:#0b1b3f; margin-bottom:3px; }
+  .box span { font-size:11.5px; color:#64748b; line-height:1.35; display:block; }
+  .arrow { font-size:24px; color:#94a3b8; font-weight:300; }
+  .code { background:#0b1b3f; color:#dbeafe; border-radius:12px; padding:13px 15px; font-family:Consolas,"Courier New",monospace; font-size:12px; line-height:1.6; white-space:pre-wrap; }
+  .code .c { color:#94a3b8; }
+  .code .k { color:#7dd3fc; }
+  .code .v { color:#fbbf24; }
+  .note { background:#f1f5f9; border-left:4px solid #2563eb; border-radius:8px; padding:10px 12px; font-size:12.5px; color:#475569; line-height:1.5; }
+  .note.warn { background:#fff8ec; border-left-color:#f59e0b; }
+  .note.ok { background:#ecfdf5; border-left-color:#10b981; }
+  table { width:100%; border-collapse:collapse; font-size:12.8px; }
+  th { text-align:left; font-size:10.5px; letter-spacing:1px; text-transform:uppercase; color:#94a3b8; padding:0 9px 7px 9px; border-bottom:1px solid #e2e8f0; }
+  td { padding:7px 9px; border-bottom:1px solid #eef2f7; color:#334155; vertical-align:top; line-height:1.35; }
+  td:first-child { font-weight:700; color:#0b1b3f; }
+  tr:last-child td { border-bottom:none; }
+  a { color:#1d4ed8; text-decoration:none; }
+  .links td { font-size:12.2px; }
+  .links code { font-family:Consolas,monospace; font-size:11px; background:#f1f5f9; padding:1px 4px; border-radius:4px; }
+  .small { font-size:11.5px; color:#64748b; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide dark" style="justify-content:center;">
+  <div style="display:flex;align-items:center;gap:0.4in;margin-bottom:0.42in;">
+    <div style="width:0.85in;height:0.85in;border-radius:0.26in;background:linear-gradient(135deg,#2563eb,#12295e);display:flex;align-items:center;justify-content:center;font-size:0.42in;box-shadow:0 16px 36px rgba(37,99,235,0.35);">⚡</div>
+    <div>
+      <div style="font-size:12px;letter-spacing:2.8px;text-transform:uppercase;color:#93c5fd;font-weight:800;">Infraestrutura · Documentação técnica</div>
+      <div style="font-size:14px;color:#cbd5e1;margin-top:3px;">TiDB Cloud · Render · GitHub Actions</div>
+    </div>
+  </div>
+  <h1 style="font-size:58px;letter-spacing:-2.2px;margin-bottom:14px;">Hospedagem do FreelaMZ</h1>
+  <p class="lead" style="font-size:20px;max-width:9.6in;">Como foi hospedada a base de dados no TiDB Cloud, o backend na Render, como foi feita a ligação entre eles e como se gera o APK através do GitHub.</p>
+  <div class="chips" style="margin-top:0.42in;">
+    <span class="chip" style="background:rgba(255,255,255,0.12);color:#fff;">TiDB Cloud Starter</span>
+    <span class="chip" style="background:rgba(255,255,255,0.12);color:#fff;">Render Web Service</span>
+    <span class="chip" style="background:rgba(255,255,255,0.12);color:#fff;">GitHub Actions / APK</span>
+  </div>
+  <div style="margin-top:0.45in;font-size:14px;color:#e2e8f0;"><b style="color:#fff;">Clávio Alfredo Chitsulete</b> · FreelaMZ · 2026</div>
+  <div class="footer"><span>FreelaMZ · Infraestrutura</span><span>1 / 16</span></div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="blob blob-a"></div>
+  <p class="kicker">Visão geral</p>
+  <h1>Arquitetura da hospedagem</h1>
+  <div class="flow" style="margin-top:0.25in;">
+    <div class="box"><b>GitHub</b><span>Repositório<br/>ClavioBahama/freelamz</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><b>Render</b><span>Backend Node.js/Express<br/>Web Service gratuito</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><b>TiDB Cloud</b><span>Base MySQL compatível<br/>Starter · TLS · porta 4000</span></div>
+  </div>
+  <div class="flow" style="margin-top:0.18in;">
+    <div class="box"><b>GitHub Actions</b><span>Variável VITE_API_URL<br/>build-apk.yml</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><b>APK debug</b><span>Capacitor + Gradle<br/>artefacto para download</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><b>Utilizador</b><span>Instala o APK<br/>usa a API pública</span></div>
+  </div>
+  <div class="note" style="margin-top:0.22in;">
+    <b>Ideia central:</b> o código fica no GitHub; a Render publica a API; o TiDB guarda os dados; o GitHub Actions compila o APK. A ligação entre Render e TiDB é feita por variáveis de ambiente, nunca por senhas no código.
+  </div>
+  <div class="footer"><span>FreelaMZ · Visão geral</span><span>2 / 16</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <p class="kicker">TiDB Cloud</p>
+  <h1>O que é o TiDB Cloud no projeto</h1>
+  <div class="grid g2" style="margin-top:0.08in;">
+    <div class="card">
+      <h3>Porquê TiDB</h3>
+      <ul>
+        <li>Compatível com MySQL — o projeto já usa <code>mysql2</code>.</li>
+        <li>Suporta o SQL existente: tabelas, chaves estrangeiras, JSON, ENUM.</li>
+        <li>Plano <b>Starter</b> gratuito: 5 GiB linha + 5 GiB coluna + 50 M RU/mês.</li>
+        <li>Sem cartão na primeira instância (conforme documentação oficial).</li>
+        <li>Quando a quota acaba, a instância é estrangulada até ao mês seguinte, sem cobrança.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Configuração usada</h3>
+      <table>
+        <tbody>
+          <tr><td>Cluster</td><td>freelamz</td></tr>
+          <tr><td>Plano</td><td>Starter</td></tr>
+          <tr><td>Região</td><td>São Paulo (sa-east-1)</td></tr>
+          <tr><td>Host</td><td>gateway01.sa-east-1.prod.aws.tidbcloud.com</td></tr>
+          <tr><td>Porta</td><td>4000</td></tr>
+          <tr><td>Base</td><td>freelamz</td></tr>
+          <tr><td>TLS</td><td>Obrigatório</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="note warn" style="margin-top:0.16in;">A senha do utilizador TiDB nunca foi colocada no repositório nem no chat. Foi guardada apenas no <code>backend/.env</code> local e como valor da <code>MYSQL_URL</code> no painel da Render.</div>
+  <div class="footer"><span>FreelaMZ · TiDB Cloud</span><span>3 / 16</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <p class="kicker">TiDB Cloud</p>
+  <h1>Como a base de dados foi criada</h1>
+  <p class="lead" style="margin-bottom:0.14in;">A consola Starter não mostrava SQL Editor, por isso a base foi criada por script Node.js com <code>mysql2</code> e TLS.</p>
+  <div class="code"><span class="c">// backend/scripts/criar-base-tidb.js (resumo)</span>
+const conn = await mysql.<span class="k">createConnection</span>({
+  host: <span class="v">'gateway01.sa-east-1.prod.aws.tidbcloud.com'</span>,
+  port: <span class="v">4000</span>,
+  user: process.env.TIDB_USER,
+  password: process.env.TIDB_PASSWORD, <span class="c">// lida do .env local, nunca impressa</span>
+  ssl: {}
+});
+await conn.query(<span class="k">`CREATE DATABASE IF NOT EXISTS freelamz
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`</span>);
+await conn.query(<span class="k">'SHOW DATABASES'</span>); <span class="c">// confirma freelamz</span></div>
+  <div class="grid g3" style="margin-top:0.16in;">
+    <div class="card"><h3>1. .env local</h3><p>Adicionar <code>TIDB_PASSWORD</code> ao <code>backend/.env</code> (ignorado pelo Git).</p></div>
+    <div class="card"><h3>2. Executar</h3><p><code>node scripts/criar-base-tidb.js</code> na pasta backend.</p></div>
+    <div class="card"><h3>3. Confirmar</h3><p>O script lista as bases e confirma que <code>freelamz</code> existe.</p></div>
+  </div>
+  <div class="footer"><span>FreelaMZ · Criação da base</span><span>4 / 16</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <p class="kicker">TiDB Cloud</p>
+  <h1>Como as tabelas e dados foram criados</h1>
+  <p class="lead" style="margin-bottom:0.14in;">Numa base vazia, o seed automático precisa das tabelas. Foi usado um script que aplica schema, seed e migrações.</p>
+  <div class="flow">
+    <div class="box"><b>schema.sql</b><span>Cria as 15 tabelas<br/>FK, utf8mb4</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><b>seed.sql</b><span>Categorias e<br/>habilidades base</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><b>migrate.js</b><span>Carteiras, escrow,<br/>entregas, FASE A</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><b>SEED_DEMO</b><span>Freelancers e serviços<br/>de demonstração</span></div>
+  </div>
+  <div class="code" style="margin-top:0.18in;"><span class="c"># Executado na pasta backend</span>
+node scripts/preparar-tabelas-tidb.js
+
+<span class="c"># Resultado esperado</span>
+15 tabelas · 12 categorias · migrações FASE A aplicadas</div>
+  <div class="note ok" style="margin-top:0.16in;">O servidor tem retry de 60 segundos para o seed de demonstração: se as tabelas ainda não existirem no primeiro arranque, ele volta a tentar automaticamente.</div>
+  <div class="footer"><span>FreelaMZ · Tabelas e dados</span><span>5 / 16</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <p class="kicker">Render</p>
+  <h1>O que é a Render no projeto</h1>
+  <div class="grid g2" style="margin-top:0.08in;">
+    <div class="card">
+      <h3>Porquê Render</h3>
+      <ul>
+        <li>Web Service Node.js gratuito.</li>
+        <li>Deploy automático a partir do GitHub.</li>
+        <li>Suporta variáveis de ambiente no painel.</li>
+        <li>Healthcheck próprio em <code>/api/health</code>.</li>
+        <li>Sem cartão para começar.</li>
+      </ul>
+      <div class="note warn" style="margin-top:10px;">Limite conhecido: o serviço adormece após 15 min sem tráfego e o primeiro pedido pode demorar ~1 min (cold start).</div>
+    </div>
+    <div class="card">
+      <h3>Configuração do serviço</h3>
+      <table>
+        <tbody>
+          <tr><td>Tipo</td><td>Web Service</td></tr>
+          <tr><td>Repo</td><td>ClavioBahama/freelamz</td></tr>
+          <tr><td>Branch</td><td>main</td></tr>
+          <tr><td>Root Directory</td><td>backend</td></tr>
+          <tr><td>Build</td><td>npm install</td></tr>
+          <tr><td>Start</td><td>npm start</td></tr>
+          <tr><td>Plano</td><td>Free</td></tr>
+          <tr><td>Healthcheck</td><td>/api/health</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="footer"><span>FreelaMZ · Render</span><span>6 / 16</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <p class="kicker">Render</p>
+  <h1>Variáveis de ambiente na Render</h1>
+  <p class="lead" style="margin-bottom:0.12in;">As variáveis foram introduzidas no painel da Render (Environment → Add from .env), sem colar segredos no chat ou no repositório.</p>
+  <table>
+    <thead><tr><th>Variável</th><th>Valor / finalidade</th></tr></thead>
+    <tbody>
+      <tr><td>MYSQL_URL</td><td>String de ligação ao TiDB: <code>mysql://UTILIZADOR:SENHA@HOST:4000/freelamz</code></td></tr>
+      <tr><td>DB_SSL</td><td><code>true</code> — activa TLS na ligação à base.</td></tr>
+      <tr><td>JWT_SECRET</td><td>Segredo longo e aleatório para assinar tokens de login.</td></tr>
+      <tr><td>NODE_ENV</td><td><code>production</code>.</td></tr>
+      <tr><td>CORS_ORIGINS</td><td>Origens permitidas, incluindo <code>capacitor://localhost</code> e <code>http://localhost</code> para o APK.</td></tr>
+      <tr><td>SEED_DEMO</td><td><code>true</code> — cria os dados de demonstração no arranque.</td></tr>
+    </tbody>
+  </table>
+  <div class="note" style="margin-top:0.14in;"><b>Importante:</b> o ficheiro <code>backend/.env.render.example</code> contém apenas marcadores. O valor real da <code>MYSQL_URL</code> e do <code>JWT_SECRET</code> só existe no painel da Render e no .env local ignorado pelo Git.</div>
+  <div class="footer"><span>FreelaMZ · Variáveis</span><span>7 / 16</span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <p class="kicker">Conexão</p>
+  <h1>Como a Render se liga ao TiDB</h1>
+  <div class="flow">
+    <div class="box"><b>Render Env</b><span>MYSQL_URL<br/>DB_SSL=true</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><b>dbConfig.js</b><span>Lê e interpreta<br/>a URL MySQL</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><b>db.js</b><span>Cria pool<br/>mysql2/promise</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><b>TiDB Cloud</b><span>TLS · porta 4000<br/>base freelamz</span></div>
+  </div>
+  <div class="code" style="margin-top:0.18in;"><span class="c">// backend/src/config/dbConfig.js (lógica)</span>
+<span class="k">if</span> (process.env.MYSQL_URL) {
+  const u = new URL(process.env.MYSQL_URL);
+  config.host = u.hostname;
+  config.port = u.port || 4000;
+  config.user = decodeURIComponent(u.username);
+  config.password = decodeURIComponent(u.password);
+  config.database = u.pathname.replace('/', '');
+}
+<span class="k">if</span> (process.env.DB_SSL === <span class="v">'true'</span>) config.ssl = { minVersion: 'TLSv1.2' };  <span class="c">// TLS</span></div>
+  <div class="note ok" style="margin-top:0.14in;">O código não precisou ser reescrito para a migração: ele já estava preparado para ler <code>MYSQL_URL</code>, <code>DB_SSL</code>, <code>PORT</code> e <code>CORS_ORIGINS</code>.</div>
+  <div class="footer"><span>FreelaMZ · Conexão</span><span>8 / 16</span></div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <p class="kicker">Conexão</p>
+  <h1>Como validar a ligação</h1>
+  <div class="grid g2" style="gap:14px;">
+    <div class="card">
+      <h3>Endpoints de saúde</h3>
+      <div class="code" style="font-size:11.5px;margin-top:8px;">GET /api/health
+<span class="c"># resposta esperada</span>
+{
+  "success": true,
+  "status": "ok",
+  "db": "up",
+  "seed_demo": { "feito": true }
+}
+
+GET /api/health/db
+<span class="c"># mostra host, porta, base, utilizador
+# sem revelar a senha</span></div>
+    </div>
+    <div class="card">
+      <h3>Validação funcional</h3>
+      <p class="check" style="font-size:13px;line-height:1.8;"><b style="color:#047857;">✓</b> <code>/api/health</code> devolve <code>db:"up"</code></p>
+      <p class="check" style="font-size:13px;line-height:1.8;"><b style="color:#047857;">✓</b> <code>/api/categories</code> devolve 12 categorias</p>
+      <p class="check" style="font-size:13px;line-height:1.8;"><b style="color:#047857;">✓</b> <code>/api/services</code> devolve 12 serviços</p>
+      <p class="check" style="font-size:13px;line-height:1.8;"><b style="color:#047857;">✓</b> Login demo devolve <code>200 FREELANCER</code></p>
+      <div class="note" style="margin-top:10px;">URL pública: <a href="https://freelamz.onrender.com/api/health">https://freelamz.onrender.com/api/health</a></div>
+    </div>
+  </div>
+  <div class="footer"><span>FreelaMZ · Validação</span><span>9 / 16</span></div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <p class="kicker">GitHub</p>
+  <h1>O papel do Git no deploy</h1>
+  <div class="grid g2" style="gap:14px;">
+    <div class="card">
+      <h3>Fluxo através do Git</h3>
+      <ul>
+        <li>O código-fonte está no GitHub: <code>ClavioBahama/freelamz</code>.</li>
+        <li>A Render está ligada ao repositório e faz deploy automático ao receber push na <code>main</code>.</li>
+        <li>As alterações de infraestrutura documentadas (scripts, .env.example, docs) foram commitadas e publicadas por Git.</li>
+        <li>O APK também é construído por GitHub Actions, a partir do mesmo repositório.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Comandos típicos</h3>
+      <div class="code" style="font-size:11.5px;">git add .
+git commit -m "mensagem"
+git push origin main
+
+<span class="c"># a Render detecta o push e faz redeploy
+# o Actions pode ser disparado manualmente:</span>
+gh workflow run build-apk.yml --repo ClavioBahama/freelamz</div>
+    </div>
+  </div>
+  <div class="note" style="margin-top:0.16in;">A regra de segurança foi mantida: <code>.env</code> e segredos nunca entram no Git. O <code>.gitignore</code> protege <code>.env</code>, <code>*.keystore</code>, <code>*.jks</code> e outros ficheiros sensíveis.</div>
+  <div class="footer"><span>FreelaMZ · Git/GitHub</span><span>10 / 16</span></div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <p class="kicker">APK</p>
+  <h1>Como se cria o APK do FreelaMZ</h1>
+  <div class="flow">
+    <div class="box"><b>VITE_API_URL</b><span>Variável no GitHub<br/>aponta para a Render</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><b>Vite build</b><span>Compila o frontend<br/>com a URL correcta</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><b>Capacitor sync</b><span>Copia o build<br/>para Android</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><b>Gradle</b><span>Compila o APK<br/>debug com Java 21</span></div>
+  </div>
+  <div class="grid g2" style="margin-top:0.22in;gap:14px;">
+    <div class="card">
+      <h3>Pré-requisito</h3>
+      <p>Definir a variável de repositório no GitHub para que o APK aponte para a API certa:</p>
+      <div class="code" style="font-size:11.5px;margin-top:8px;">gh variable set VITE_API_URL \
+  --repo ClavioBahama/freelamz \
+  --body "https://freelamz.onrender.com/api"</div>
+    </div>
+    <div class="card">
+      <h3>Disparar o build</h3>
+      <div class="code" style="font-size:11.5px;margin-top:8px;">gh workflow run build-apk.yml \
+  --repo ClavioBahama/freelamz
+
+<span class="c"># ou pelo GitHub:
+# Actions → Build Android APK → Run workflow</span></div>
+    </div>
+  </div>
+  <div class="footer"><span>FreelaMZ · APK</span><span>11 / 16</span></div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <p class="kicker">APK</p>
+  <h1>O que o workflow build-apk.yml faz</h1>
+  <table>
+    <thead><tr><th>Etapa</th><th>Ação</th><th>Detalhe</th></tr></thead>
+    <tbody>
+      <tr><td>1. Checkout</td><td>Baixa o código</td><td><code>actions/checkout@v4</code></td></tr>
+      <tr><td>2. Node.js</td><td>Instala Node 20</td><td>Com cache npm do frontend</td></tr>
+      <tr><td>3. npm ci</td><td>Instala dependências</td><td>Na pasta <code>frontend/</code></td></tr>
+      <tr><td>4. Vite build</td><td>Gera o build web</td><td>Usa <code>VITE_API_URL</code> da variável do repo</td></tr>
+      <tr><td>5. Capacitor</td><td>Sincroniza Android</td><td><code>npx cap sync android</code></td></tr>
+      <tr><td>6. Java 21</td><td>Instala JDK</td><td>Temurin 21, necessário para o Gradle</td></tr>
+      <tr><td>7. Gradle</td><td>Compila o APK</td><td><code>./gradlew assembleDebug</code></td></tr>
+      <tr><td>8. Artefacto</td><td>Publica o APK</td><td>Nome: <code>freelamz-apk</code>, ficheiro <code>app-debug.apk</code></td></tr>
+    </tbody>
+  </table>
+  <div class="note" style="margin-top:0.14in;">O APK gerado é de <b>debug</b>, adequado para testes e demonstração. Para a Play Store, é necessário gerar um AAB/ APK assinado com uma keystore própria.</div>
+  <div class="footer"><span>FreelaMZ · Workflow APK</span><span>12 / 16</span></div>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <p class="kicker">APK</p>
+  <h1>Onde baixar o APK</h1>
+  <div class="grid g2" style="gap:14px;">
+    <div class="card">
+      <h3>Pelo GitHub Actions</h3>
+      <p>1. Abrir o repositório no GitHub.</p>
+      <p>2. Ir a <b>Actions</b>.</p>
+      <p>3. Abrir o workflow <b>Build Android APK</b>.</p>
+      <p>4. Selecionar uma execução com sucesso (✔).</p>
+      <p>5. Em <b>Artifacts</b>, baixar <b>freelamz-apk</b>.</p>
+      <div class="note" style="margin-top:10px;">O artefacto é um .zip com o <code>app-debug.apk</code> dentro.</div>
+    </div>
+    <div class="card">
+      <h3>Pela linha de comando</h3>
+      <div class="code" style="font-size:11.5px;"><span class="c"># listar execuções</span>
+gh run list --repo ClavioBahama/freelamz \
+  --workflow build-apk.yml
+
+<span class="c"># baixar o artefacto da última execução</span>
+gh run download --repo ClavioBahama/freelamz \
+  --name freelamz-apk</div>
+      <p class="small" style="margin-top:10px;">É necessário ter o <code>gh</code> autenticado localmente. Nunca partilhar tokens.</p>
+    </div>
+  </div>
+  <div class="footer"><span>FreelaMZ · Download APK</span><span>13 / 16</span></div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <p class="kicker">Segurança</p>
+  <h1>Boas práticas aplicadas</h1>
+  <div class="grid g2" style="gap:14px;">
+    <div class="card">
+      <h3>O que NÃO foi feito</h3>
+      <ul>
+        <li>Não colocar senhas no código-fonte.</li>
+        <li>Não commitar <code>.env</code> com credenciais.</li>
+        <li>Não partilhar <code>MYSQL_URL</code>, <code>JWT_SECRET</code> ou tokens no chat.</li>
+        <li>Não hardcodar a URL da API no APK; usa <code>VITE_API_URL</code>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>O que foi feito</h3>
+      <ul>
+        <li><code>.env</code> no <code>.gitignore</code>.</li>
+        <li>Modelos seguros: <code>.env.example</code>, <code>.env.render.example</code>.</li>
+        <li>Segredos introduzidos no painel da Render e variáveis do GitHub.</li>
+        <li>Ligação TiDB com <code>DB_SSL=true</code>.</li>
+        <li>JWT_SECRET gerado localmente com <code>crypto.randomBytes</code>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note warn" style="margin-top:0.16in;">Se uma credencial for exposta acidentalmente, a acção correcta é rodá-la/substituí-la imediatamente no serviço respectivo e invalidar a antiga.</div>
+  <div class="footer"><span>FreelaMZ · Segurança</span><span>14 / 16</span></div>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <p class="kicker">Resumo</p>
+  <h1>Estado final</h1>
+  <div class="grid g4" style="margin-top:0.18in;">
+    <div class="card" style="text-align:center;"><div style="font-size:34px;font-weight:900;color:#2563eb;">TiDB</div><div class="small" style="margin-top:6px;">Base freelamz<br/>15 tabelas · TLS</div></div>
+    <div class="card" style="text-align:center;"><div style="font-size:34px;font-weight:900;color:#2563eb;">Render</div><div class="small" style="margin-top:6px;">API pública<br/>db: up</div></div>
+    <div class="card" style="text-align:center;"><div style="font-size:34px;font-weight:900;color:#2563eb;">GitHub</div><div class="small" style="margin-top:6px;">Deploy e APK<br/>automatizados</div></div>
+    <div class="card" style="text-align:center;"><div style="font-size:34px;font-weight:900;color:#2563eb;">APK</div><div class="small" style="margin-top:6px;">Debug gerado<br/>pelo Actions</div></div>
+  </div>
+  <div class="card" style="margin-top:0.22in;">
+    <h3>Comandos úteis</h3>
+    <div class="code" style="font-size:11.5px;">node scripts/criar-base-tidb.js          <span class="c"># cria a base no TiDB</span>
+node scripts/preparar-tabelas-tidb.js    <span class="c"># cria tabelas + seed + migrações</span>
+git push origin main                     <span class="c"># dispara deploy na Render</span>
+gh workflow run build-apk.yml --repo ClavioBahama/freelamz   <span class="c"># gera APK</span></div>
+  </div>
+  <div class="footer"><span>FreelaMZ · Resumo</span><span>15 / 16</span></div>
+</section>
+
+<!-- 16 LINKS -->
+<section class="slide">
+  <p class="kicker">Referências</p>
+  <h1>Links do documento</h1>
+  <table class="links">
+    <thead><tr><th>Recurso</th><th>Link</th></tr></thead>
+    <tbody>
+      <tr><td>Repositório</td><td><a href="https://github.com/ClavioBahama/freelamz">https://github.com/ClavioBahama/freelamz</a></td></tr>
+      <tr><td>API pública</td><td><a href="https://freelamz.onrender.com/api">https://freelamz.onrender.com/api</a></td></tr>
+      <tr><td>Healthcheck</td><td><a href="https://freelamz.onrender.com/api/health">https://freelamz.onrender.com/api/health</a></td></tr>
+      <tr><td>Workflow APK</td><td><a href="https://github.com/ClavioBahama/freelamz/actions/workflows/build-apk.yml">github.com/ClavioBahama/freelamz/actions/workflows/build-apk.yml</a></td></tr>
+      <tr><td>Guia de migração</td><td><a href="https://github.com/ClavioBahama/freelamz/blob/main/docs/migracao-render-tidb.md">docs/migracao-render-tidb.md</a></td></tr>
+      <tr><td>Script base TiDB</td><td><a href="https://github.com/ClavioBahama/freelamz/blob/main/backend/scripts/criar-base-tidb.js">backend/scripts/criar-base-tidb.js</a></td></tr>
+      <tr><td>Script tabelas</td><td><a href="https://github.com/ClavioBahama/freelamz/blob/main/backend/scripts/preparar-tabelas-tidb.js">backend/scripts/preparar-tabelas-tidb.js</a></td></tr>
+      <tr><td>Config DB</td><td><a href="https://github.com/ClavioBahama/freelamz/blob/main/backend/src/config/dbConfig.js">backend/src/config/dbConfig.js</a></td></tr>
+      <tr><td>Workflow build-apk.yml</td><td><a href="https://github.com/ClavioBahama/freelamz/blob/main/.github/workflows/build-apk.yml">.github/workflows/build-apk.yml</a></td></tr>
+      <tr><td>Render (docs)</td><td><a href="https://docs.render.com/free">https://docs.render.com/free</a></td></tr>
+      <tr><td>TiDB Cloud Starter</td><td><a href="https://www.pingcap.com/tidb-cloud-starter-pricing-details/">https://www.pingcap.com/tidb-cloud-starter-pricing-details/</a></td></tr>
+      <tr><td>Este documento (PDF)</td><td><a href="https://github.com/ClavioBahama/freelamz/blob/main/docs/slides-infra-tidb-render-apk.pdf">docs/slides-infra-tidb-render-apk.pdf</a></td></tr>
+    </tbody>
+  </table>
+  <div class="note" style="margin-top:0.12in;">Todos os links acima foram incluídos conforme pedido. Senhas, tokens e valores reais de <code>MYSQL_URL</code>/<code>JWT_SECRET</code> não aparecem neste documento.</div>
+  <div class="footer"><span>FreelaMZ · Links</span><span>16 / 16</span></div>
+</section>
+
+</body>
+</html>
